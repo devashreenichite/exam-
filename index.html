@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+}
+
+/* Floating particles */
+.particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* Glass Card */
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* Button */
+button {
+  margin-top: 20px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+/* Envelope */
+#envelopePage {
+  display: none;
+}
+
+.envelope {
+  width: 280px;
+  height: 180px;
+  background: #1e2a38;
+  border-radius: 12px;
+  position: relative;
+  margin: auto;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+.flap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 90px solid #0072ff;
+  top: -90px;
+}
+
+/* Letter */
+#letter {
+  display: none;
+  margin-top: 20px;
+  background: rgba(255,255,255,0.95);
+  color: #111;
+  padding: 20px;
+  border-radius: 15px;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0); }
+  to { transform: translateY(100vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="happybirthday.mp3" loop></audio>
+
+<!-- Particles -->
+<script>
+for(let i=0;i<30;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(p);
+}
+</script>
+
+<!-- Start Page -->
+<div id="startPage" class="card">
+  <h1>Ready for your birthday surprise? 🎁</h1>
+  <button onclick="start()">Let’s Go 🚀</button>
+</div>
+
+<!-- Envelope Page -->
+<div id="envelopePage" class="card">
+  <div class="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+  </div>
+  <p>Open it 👇</p>
+
+  <div id="letter">
+    <h2>Happy Birthday Kunalll  🎂</h2>
+    <p>
+      heyyy ,<br><br>
+      Another year, another level unlocked 🎮  
+      Some friendships aren’t just for a phase they’re meant to last a lifetime.
+No matter where life takes us or what changes along the way, I know this bond is here to stay.
+
+I’m truly grateful to have you in my life.
+Celebrate yourself today , you deserve it.
+
+Wishing you all the best for the years ahead,
+and a year full of health, growth, and genuine happiness.🚀<br><br>
+      Stay winning 💯
+    </p>
+  </div>
+</div>
+
+<script>
+function start(){
+  document.getElementById("startPage").style.display="none";
+  document.getElementById("envelopePage").style.display="block";
+
+  let music = document.getElementById("music");
+  music.currentTime = 40; // start from 40 seconds
+  music.play();
+}
+
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+  createConfetti();
+}
+
+/* Confetti Burst */
+function createConfetti(){
+  let colors=["#00c6ff","#0072ff","#00ffcc","#ffffff","#7289da"];
+  for(let i=0;i<120;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(c);
+
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
